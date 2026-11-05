@@ -7,7 +7,7 @@ categories:
 
 # Rules
 
-README.md may occasionally include brief project conventions and usage notes.
+README.md may include brief project conventions and usage notes.
 
 ## General
 
@@ -28,6 +28,10 @@ Use commands like `head` to decide whether you truly need to load the entire dat
 All long-running scripts must implement logging to track progress. For example, in Python, consider installing and using the loguru library.
 
 ## Product Development
+
+### Inspect before implementing
+
+Proactively search the codebase and dependencies for reusable components, APIs, and utilities. Reuse or extend existing capabilities whenever feasible; avoid duplicating functionality or adding unnecessary dependencies.
 
 ### Product Thinking
 
@@ -54,6 +58,14 @@ Prioritize screen space based on user goals and content importance, especially o
 ### Research Experiment Organization
 
 For a research project, it is recommended to create an exp directory at the project root, with a subdirectory for each sub-experiment; place the corresponding code and figures in each subdirectory, and add a README file documenting the experiment requirements and overall idea for future reference.
+
+### Suggestions
+
+- Pilot first: Validate representative cases end to end before scaling and after relevant pipeline changes; visually inspect actual model inputs and restored outputs
+- Scoped execution: Record anomalies, continue unaffected work, and defer optional analyses
+- Efficient provenance: hash large files only for concrete integrity needs
+- Numerical tolerance: Accept CPU/GPU, precision, and backend differences within predefined, task-relevant tolerances; investigate deviations beyond them.
+- Experimental efficiency: Prioritize experimental runs for quick validation for comparative study; reuse existing baseline models whenever possible.
 
 ### Plotting
 
@@ -94,3 +106,4 @@ RSNA *Radiology* style.
 - Report percentages with numerators/denominators, e.g., `17/20 (85%)`, including diagnostic metrics. Include appropriate variability (SD or CI). Pair P values with comparison values or effect estimates. Multivariable tables include coefficients or OR/HR with CIs, P values, event counts, and analyzed sample sizes.
 - Precision: AUC, ICC, and kappa use two decimal places; OR/RR/HR and their 95% CIs use two decimal places. Avoid unnecessary percentage decimals (e.g., `44%`, not `44.0%`, for 22/50).
 - **P values:** use italic uppercase *P*, without a leading zero. Normally use two decimal places (`P = .52`, `P = .04`); below .01 use three (`P = .005`). Retain a third digit near .05 when rounding would obscure significance (`P = .046`). Report exact values except `< .001` and `> .99`; never `P = .000`, `P = 1.00`, scientific notation, or only “NS.” Bonferroni-adjusted P values may need extra precision; identify adjustment and significance thresholds in footnotes.
+- Prefer R's compareGroups for complex descriptive and group-comparison tables; use simpler methods for straightforward tabulation.
