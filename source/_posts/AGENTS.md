@@ -15,6 +15,13 @@ README.md may include brief project conventions and usage notes.
 
 Always write code, docs, and code comments in English, but respond in 中文
 
+### Disk Hygiene
+- Before finishing each task, inspect disk usage and proactively clean up stale or redundant artifacts.
+- Remove temporary files, caches, obsolete outputs, unused generated data, and superseded model checkpoints.
+- Prune inactive, fully merged local Git branches and stale worktrees; never delete unmerged or remote branches automatically.
+- Preserve raw data, active code, baseline/best models, and any artifacts still referenced or needed for reproducibility.
+- Ask before ambiguous deletions. Briefly report significant cleanup and disk space reclaimed.
+
 ### Python Project Management
 
 Python projects could be managed by `uv`. Check before you run `pip` or `uv` commands. If some packages/projects rely on older resources, consider whether they have a dedicated virtual environment; if they are not required in a new project, isolate them instead of forcing downgrades in the new project.
@@ -45,6 +52,8 @@ Treat provided data, screenshots, and examples as representative cases, not fixe
 
 Design interfaces for end users, not developers. Every visible element must serve a clear user need; proactively eliminate redundant headings, repeated information, unnecessary descriptions, self-explanatory instructions, and implementation details. Prioritize intuitive interactions, concise labels, and high information density without sacrificing usability.
 
+For async UI actions, show a prominent loading spinner on the triggering button or its container until completion. Prevent duplicate submissions and clear the loading state on success or failure.
+
 #### UX Design Principles
 
 Design for real-world usability, not merely functional correctness. Proactively infer and apply appropriate UI patterns based on user workflows, data characteristics, and expected scale, prioritizing intuitive, efficient, consistent, and scalable interactions without requiring explicit instructions.
@@ -66,6 +75,12 @@ For a research project, it is recommended to create an exp directory at the proj
 - Efficient provenance: hash large files only for concrete integrity needs
 - Numerical tolerance: Accept CPU/GPU, precision, and backend differences within predefined, task-relevant tolerances; investigate deviations beyond them.
 - Experimental efficiency: Prioritize experimental runs for quick validation for comparative study; reuse existing baseline models whenever possible.
+- Exploration: Prioritize solving failing cases over isolating individual contributions. Test synergistic combinations first; perform controlled ablations after success or when requested.
+
+### Model Finetuning
+
+- Baselines: Start exploratory experiments from a consistent, well-defined baseline checkpoint (official or custom pretrained weights), not the previous best model. Fine-tune from prior results only when explicitly intended.
+- Never fire-and-forget training. Verify startup and initial batches, then monitor progress with adaptive, low-frequency polling for long runs. Diagnose and fix failures promptly, and confirm stable training before disengaging.
 
 ### Plotting
 
