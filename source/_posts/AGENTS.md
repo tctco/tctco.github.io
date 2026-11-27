@@ -62,6 +62,10 @@ Design for real-world usability, not merely functional correctness. Proactively 
 
 Prioritize screen space based on user goals and content importance, especially on constrained viewports. Adapt layouts and interactions rather than merely stacking desktop components; minimize interface chrome, progressively disclose secondary controls, and keep primary content and actions immediately accessible.
 
+### Suggestions
+
+- Workflow demo: Once a feature is reasonably stable, use Playwright to run a small, real-world case end-to-end in the actual app. Verify the results, fix any issues, and record a short, clean video of the successful workflow as a reusable user tutorial.
+
 ## Scientific Research
 
 ### Research Experiment Organization
