@@ -58,6 +58,8 @@ For async UI actions, show a prominent loading spinner on the triggering button 
 
 Design for real-world usability, not merely functional correctness. Proactively infer and apply appropriate UI patterns based on user workflows, data characteristics, and expected scale, prioritizing intuitive, efficient, consistent, and scalable interactions without requiring explicit instructions.
 
+**Context menus:** Prefer right-click context menus for object-specific, secondary, or advanced actions to reduce UI clutter. Keep primary and frequently used actions visible, and avoid making essential functionality accessible only through context menus. Provide an equivalent overflow menu or long-press interaction on touch devices.
+
 #### Viewport-Aware Design
 
 Prioritize screen space based on user goals and content importance, especially on constrained viewports. Adapt layouts and interactions rather than merely stacking desktop components; minimize interface chrome, progressively disclose secondary controls, and keep primary content and actions immediately accessible.
@@ -113,6 +115,8 @@ Notes
 ### Statistics
 
 **Multiple-Comparison Reporting:** Prefer reporting raw (unadjusted) p-values with a Bonferroni-corrected significance threshold (α/m) specified in table footnotes or figure legends. Clearly state the number of comparisons (m). Use alternative corrections (e.g., Holm) when statistically justified.
+
+Resampling: Default to 10000 iterations for bootstrap and permutation tests.
 
 ### Tables
 
