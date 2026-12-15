@@ -102,7 +102,7 @@ p,.links{margin:3px 0;font-size:9pt}
 #work{padding:10px 0;gap:3%;grid-template-columns:34% 63%}
 h2{font-size:12pt;padding:0 0 3px}
 section{margin-bottom:10px}
-article,#s7 article,#s2 article{font-size:8.5pt;line-height:1.22;padding:4px 0;break-inside:avoid}
+article,#s7 article,#s2 article{font-size:8.5pt;line-height:1.22;padding:2.5px 0;break-inside:avoid}
 small,article span{font-size:7.5pt}
 #s2 article{display:block}
 #s2 small{display:block}
